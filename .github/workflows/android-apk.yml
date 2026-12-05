@@ -14,6 +14,9 @@ jobs:
     name: Compilar APK
     runs-on: ubuntu-latest
 
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+
     steps:
       - name: Descargar código
         uses: actions/checkout@v4
@@ -24,8 +27,11 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Configurar Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Verificar Android SDK
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          ls "$ANDROID_HOME"
+          ls "$ANDROID_HOME/platforms"
 
       - name: Instalar Gradle 8.9
         uses: gradle/actions/setup-gradle@v4
